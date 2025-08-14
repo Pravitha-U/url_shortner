@@ -1,0 +1,8 @@
+from django.db import models
+
+class ShortURL(models.Model):
+    original_url = models.URLField()
+    short_code = models.CharField(max_length=10, unique=True)
+
+    def _str_(self):
+        return self.short_code

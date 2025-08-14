@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">URL SHORTNER</h2>
+
+    <form method="POST" class="p-4 bg-white rounded shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="url" class="form-label">Enter URL</label>
+            <input type="url" id="url" name="url" class="form-control" placeholder="https://example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Shorten</button>
+    </form>
+
+    {% if short_url %}
+    <div class="alert alert-success mt-4">
+        Short URL: 
+        <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+        <button class="btn btn-sm btn-outline-secondary ms-3" onclick="copyToClipboard('{{ short_url }}')">Copy</button>
+    </div>
+    {% endif %}
+
+    {% if urls %}
+    <h4 class="mt-5">Previously Shortened URLs</h4>
+    <table class="table table-striped mt-2">
+        <thead>
+            <tr>
+                <th>Original URL</th>
+                <th>Short URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in urls %}
+            <tr>
+                <td><a href="{{ u.original_url }}" target="_blank">{{ u.original_url }}</a></td>
+                <td><a href="{{ request.build_absolute_uri }}/{{ u.short_code }}" target="_blank">
+                    {{ request.build_absolute_uri }}/{{ u.short_code }}
+                </a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text);
+    alert("Copied to clipboard!");
+}
+</script>
+
+</body>
+</html>
